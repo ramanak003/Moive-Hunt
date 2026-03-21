@@ -3,11 +3,11 @@
 Discover movies you'll love with personalized, curated collections and quick searches. This application uses the TMDB API to fetch and display movie information, providing a seamless experience for movie enthusiasts.
 
 ## Features
-- **Smart Search** – Quickly find any movie by title.
-- **Curated Collections** – Browse **Popular**, **Top Rated**, and **Upcoming** movies.
-- **Detailed Information** – View runtime, budget, revenue, and release dates for each movie.
-- **Direct IMDB Integration** – Access the IMDB page directly for more details.
-- **Responsive Design** – Optimized for both desktop and mobile devices.
+- **Smart Search**: Quickly find any movie by title.
+- **Curated Collections**: Browse **Popular**, **Top Rated**, and **Upcoming** movies.
+- **Detailed Information**: View runtime, budget, revenue, and release dates for each movie.
+- **Direct IMDB Integration**: Access the IMDB page directly for more details.
+- **Responsive Design**: Optimized for both desktop and mobile devices.
 
 ## Tech Stack
 - **React 19** – Modern and efficient UI development.
