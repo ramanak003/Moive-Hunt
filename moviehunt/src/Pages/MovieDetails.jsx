@@ -6,13 +6,23 @@ import {convertMinutes} from "../utils/utils"
 export const MovieDetails = () => {
   const params =useParams();
   const [movie,setMovie] = useState([]);
+  const [error, setError] = useState(null);
   const key = import.meta.env.VITE_API_KEY;
-    const url = `https://api.themoviedb.org/3/movie/${params.id}?api_key=${key}`;
+    const url = `https://api.tmdb.org/3/movie/${params.id}?api_key=${key}`;
     const image =movie.poster_path ? `https://image.tmdb.org/t/p/original${movie.poster_path}`:backup;
 
     useEffect(()=> {
         async function fetchMovies() {
-            fetch(url).then((res)=>res.json()).then((jsonData)=>{setMovie(jsonData);console.log(jsonData)})
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Network response was not ok");
+                const jsonData = await res.json();
+                setMovie(jsonData);
+                console.log(jsonData);
+            } catch (err) {
+                console.error("Fetch error:", err);
+                setError("Unable to connect to TMDB API. Please check your internet connection or use a VPN.");
+            }
         }
         fetchMovies();
     },[]);
@@ -21,6 +31,7 @@ export const MovieDetails = () => {
       })
   return <main className="container">
     <h5 className="text-danger py-2 border-bottom mb-3">{movie.title}</h5>
+    {error && <div className="alert alert-danger">{error}</div>}
     <div className="row">
       <div className="col-md-4">
         <img src={image} className="img-fluid img-thumbnail"></img>
@@ -63,7 +74,11 @@ export const MovieDetails = () => {
           </tbody>
           </table>
 
-          <a className="btn btn-warning" target = "_blank" href={`https://www.imdb.com/title/${movie.imdb_id}/`}>View in IMDB</a>
+          {movie.imdb_id && (
+            <a className="btn btn-warning" target="_blank" href={`https://www.imdb.com/title/${movie.imdb_id}/`}>
+              View in IMDB
+            </a>
+          )}
       </div>
     </div>
   </main>

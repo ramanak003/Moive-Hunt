@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { Card } from "../components/Card";
+import { Card } from "../Components/Card";
 import { useFetch } from "../hooks/useFetch";
 import { useSearchParams } from "react-router-dom";
 
 export const Search = ({apiPath}) => {
 
-  const{searchParams} = useSearchParams();
+  const [searchParams] = useSearchParams();
   const queryTerm = searchParams.get("q");
   const {data:movies =[]} = useFetch(apiPath,queryTerm);
   useEffect(()=>{

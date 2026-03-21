@@ -3,9 +3,8 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/moviehunt/',
+  base: process.env.VERCEL ? '/' : (process.env.NODE_ENV === 'production' ? '/Moive-Hunt/' : '/'),
   plugins: [react()],
-
 })
 
 
