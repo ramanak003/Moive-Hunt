@@ -16,7 +16,7 @@ Discover movies you'll love with personalized, curated collections and quick sea
 - **TMDB API** – Rich and up-to-date movie database.
 - **Vite** – Lightning-fast build and development tool.
 
-## 🏁 Getting Started
+## Getting Started
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (version 22 or higher)
@@ -48,7 +48,7 @@ Run the development server:
 npm run dev
 ```
 
-## 📦 Deployment
+## Deployment
 The project is configured for deployment on:
 - **Vercel** – Ready for one-click deployment.
 - **GitHub Pages** – Continuous deployment via GitHub Actions.
